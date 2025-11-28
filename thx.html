@@ -1,0 +1,566 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THANKSGIVING GALA 2024 // THE REFLECTION</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+
+        :root {
+            --deep-space: #050510;
+            --midnight: #1a1a2e;
+            --royal-gold: #d4af37;
+            --fairy-dust: #fffdd0;
+            --neon-purple: #bc13fe;
+            --glass-surface: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --shadow-overlay: rgba(0, 0, 0, 0.6);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+        body {
+            background-color: var(--deep-space);
+            color: #fff;
+            font-family: 'Lato', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- 动态背景 Canvas --- */
+        #magic-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 100%, #2b1055, #000);
+        }
+
+        /* --- 魔法光标 --- */
+        #cursor {
+            position: fixed;
+            width: 30px; height: 30px;
+            border: 1px solid var(--royal-gold);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            transition: width 0.3s, height 0.3s, background 0.3s;
+            mix-blend-mode: difference;
+        }
+        #cursor::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 4px; height: 4px;
+            background: var(--royal-gold);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .hover-active #cursor {
+            width: 60px; height: 60px;
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--neon-purple);
+        }
+
+        /* --- 通用排版 --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cinzel', serif;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .section-spacer { padding: 100px 0; }
+
+        /* --- Header: The Castle Intro --- */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-title {
+            font-size: 5rem;
+            background: linear-gradient(to right, #fff, var(--royal-gold));
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+            opacity: 0;
+            animation: fadeUp 1.5s ease-out forwards 0.5s;
+        }
+
+        .hero-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            color: var(--fairy-dust);
+            margin-top: 20px;
+            opacity: 0;
+            animation: fadeUp 1.5s ease-out forwards 1s;
+        }
+
+        /* --- Part 1: Light & Shadow (Mirror Concept) --- */
+        .mirror-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            position: relative;
+        }
+
+        .mirror-card {
+            background: var(--glass-surface);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 40px;
+            border-radius: 20px 20px 0 0;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.5s;
+        }
+        
+        .mirror-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, transparent, var(--royal-gold), transparent);
+        }
+
+        .mirror-light { border-bottom: 4px solid var(--royal-gold); }
+        .mirror-shadow { border-bottom: 4px solid var(--neon-purple); }
+
+        .mirror-card:hover { transform: translateY(-10px); }
+
+        .mirror-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .content-list { list-style: none; }
+        .content-list li {
+            margin-bottom: 20px;
+            padding-left: 20px;
+            border-left: 2px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+        .content-list li:hover {
+            border-left-color: var(--royal-gold);
+            padding-left: 30px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.05), transparent);
+        }
+        .highlight-name { color: var(--royal-gold); font-weight: 700; }
+
+        /* --- Part 2: Hall of Heroes (Character Cards) --- */
+        .heroes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 60px;
+        }
+
+        .hero-card {
+            background: rgba(15, 12, 41, 0.8);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 30px;
+            position: relative;
+            transition: 0.4s;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 85% 100%, 0 100%);
+        }
+
+        .hero-card:hover {
+            background: rgba(40, 30, 80, 0.9);
+            border-color: var(--neon-purple);
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(188, 19, 254, 0.2);
+        }
+
+        .hero-archetype {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--neon-purple);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .hero-name {
+            font-size: 1.8rem;
+            font-family: 'Cinzel', serif;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .hero-desc {
+            font-size: 0.95rem;
+            color: #ccc;
+            line-height: 1.7;
+        }
+
+        /* --- Part 3: Tomorrowland (Prophecy) --- */
+        .prophecy-section {
+            text-align: center;
+            position: relative;
+            padding: 80px;
+            background: radial-gradient(circle, rgba(20,30,60,0.8) 0%, rgba(0,0,0,0) 70%);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            margin-top: 50px;
+        }
+
+        .prophecy-orb {
+            width: 150px; height: 150px;
+            background: radial-gradient(circle at 30% 30%, #fff, var(--neon-purple));
+            border-radius: 50%;
+            margin: 0 auto 40px;
+            box-shadow: 0 0 60px var(--neon-purple), 0 0 100px var(--royal-gold);
+            animation: pulse 3s infinite;
+        }
+
+        .prophecy-points {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        .p-point {
+            flex: 1;
+            min-width: 250px;
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        /* --- Mickey Shape Decoration --- */
+        .mickey-deco {
+            position: absolute;
+            opacity: 0.05;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .md-head { width: 300px; height: 300px; background: white; border-radius: 50%; }
+        .md-ear-l { width: 180px; height: 180px; background: white; border-radius: 50%; position: absolute; top: -60px; left: -40px; }
+        .md-ear-r { width: 180px; height: 180px; background: white; border-radius: 50%; position: absolute; top: -60px; left: 160px; }
+
+        /* --- Animations --- */
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; transform: translateY(30px); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .mirror-section { grid-template-columns: 1fr; }
+            .hero-title { font-size: 3rem; }
+            .prophecy-points { flex-direction: column; }
+        }
+    </style>
+<script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.3f7572448765332f3047.js"></script></head>
+<body class="hover-active-trigger">
+
+    <div id="cursor"></div>
+    <canvas id="magic-bg"></canvas>
+
+    <!-- Header -->
+    <header>
+        <div class="mickey-deco" style="top: 20%; left: 50%; transform: translateX(-50%);">
+            <div class="md-head"></div><div class="md-ear-l"></div><div class="md-ear-r"></div>
+        </div>
+        <h1 class="hero-title">The Magic of<br>Gratitude</h1>
+        <p class="hero-subtitle">2024 Thanksgiving &amp; Year-End Gala</p>
+        <p style="margin-top: 20px; color: var(--royal-gold); letter-spacing: 2px; font-size: 0.9rem;">SCROLL TO ENTER THE CASTLE</p>
+    </header>
+
+    <div class="container">
+
+        <!-- PART 1: MIRROR MIRROR -->
+        <section class="section-spacer">
+            <h2 style="text-align: center; margin-bottom: 60px; font-size: 2.5rem;">Part I: The Mirror's Reflection</h2>
+            
+            <div class="mirror-section">
+                <!-- Left: Gratitude (Light) -->
+                <div class="mirror-card mirror-light">
+                    <div class="mirror-title">
+                        <span style="font-size: 2rem;">✨</span>
+                        <div>
+                            <h3>Spells of Light</h3>
+                            <span style="font-size: 0.9rem; color: #aaa; font-family: 'Lato';">Gratitude &amp; Connection</span>
+                        </div>
+                    </div>
+                    <ul class="content-list">
+                        <li>
+                            <strong>The Mentors:</strong> 感谢 <span class="highlight-name">王召 &amp; 磊姐</span>。如同魔法师的指引，你们不仅提供了框架性的思路，更给予了试错的勇气。虽然严厉，却直击核心。
+                        </li>
+                        <li>
+                            <strong>The Guardians:</strong> 感谢 <span class="highlight-name">红红 &amp; 梦苑</span>。在风暴中守护项目，用逻辑与耐心筑起防线。
+                        </li>
+                        <li>
+                            <strong>The Companions:</strong> 
+                            <br>• 磊姐感谢 <span class="highlight-name">金平</span> 在生病时的悉心照料。
+                            <br>• 感谢 <span class="highlight-name">帅旗</span> 在业务上的耐心指导。
+                            <br>• 感谢所有在困难时刻挺身而出的伙伴。
+                        </li>
+                        <li>
+                            <strong>Self-Love:</strong> 红红特别感谢了那个面对短板仍旧勇敢成长的自己。
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Right: Grievances (Shadow) -->
+                <div class="mirror-card mirror-shadow">
+                    <div class="mirror-title">
+                        <span style="font-size: 2rem;">🌑</span>
+                        <div>
+                            <h3>Shadows &amp; Whispers</h3>
+                            <span style="font-size: 0.9rem; color: #aaa; font-family: 'Lato';">The Unseen Struggles</span>
+                        </div>
+                    </div>
+                    <ul class="content-list">
+                        <li>
+                            <strong>The Invisible Man:</strong> 最大的痛点在于“做到”与“被看到”之间的鸿沟。付出数倍努力，却仿佛在暗影中独舞。
+                            <br><em style="color: var(--royal-gold); font-size: 0.85rem;">Magic Tip: 了解观众（汇报对象）的痛点，用他们的语言讲述你的魔法。</em>
+                        </li>
+                        <li>
+                            <strong>The Silent Cry:</strong> 找不到讲理的地方，或觉得自己本可以做得更好而感到委屈。
+                            <br><em style="color: var(--neon-purple); font-size: 0.85rem;">Promise: 拒绝默默忍受，这里永远有倾听的耳朵。</em>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- PART 2: HALL OF HEROES -->
+        <section class="section-spacer">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 20px;">Part II: Hall of Heroes</h2>
+            <p style="text-align: center; color: #aaa; margin-bottom: 60px;">2025 Character Evolution Logs</p>
+
+            <div class="heroes-grid">
+                <!-- Card 1 -->
+                <div class="hero-card">
+                    <span class="hero-archetype">The Sorcerer Supreme</span>
+                    <h3 class="hero-name">王召</h3>
+                    <p class="hero-desc">从个人英雄到公会领袖的蜕变。学会了放下对极致效率的执念，开始尊重每位魔法学徒不同的成长节奏，关注每个人的独特光芒。</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="hero-card">
+                    <span class="hero-archetype">The Alchemist</span>
+                    <h3 class="hero-name">张磊</h3>
+                    <p class="hero-desc">完成了从项目管理到业务负责人的炼金术转化。领悟了对人对事的敬畏，拒绝内耗，保持身心“轻盈”的战斗状态。</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="hero-card">
+                    <span class="hero-archetype">The Ranger</span>
+                    <h3 class="hero-name">帅旗</h3>
+                    <p class="hero-desc">打破心防，融入集体。提倡走出小队，在跨部门的“江湖”中建立连接，用人际关系网推动任务达成。</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="hero-card">
+                    <span class="hero-archetype">The Paladin</span>
+                    <h3 class="hero-name">红红</h3>
+                    <p class="hero-desc">目标感觉醒。在带领明星项目从0到1的过程中，锻炼出了极强的忍耐力与统率力，掌握了属于自己的战斗方法论。</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="hero-card">
+                    <span class="hero-archetype">The Navigator</span>
+                    <h3 class="hero-name">春燕</h3>
+                    <p class="hero-desc">穿越迷茫的迷雾，通过痛苦的目标对齐找到了“数字人”的新航向。未来将驾驭AI，从琐碎中抽离。</p>
+                </div>
+                <!-- Card 6 -->
+                <div class="hero-card">
+                    <span class="hero-archetype">The Shapeshifter</span>
+                    <h3 class="hero-name">家乐</h3>
+                    <p class="hero-desc">像在“Cosplay”职场人，在观察与适应中快速进化。正在学习与AI共生，探索未知的边界。</p>
+                </div>
+                <!-- Card 7 -->
+                <div class="hero-card">
+                    <span class="hero-archetype">The Seeker</span>
+                    <h3 class="hero-name">心怡</h3>
+                    <p class="hero-desc">作为新人，感受到了全员的魔法加持。关键词是“自驱”与“探索”，保持好奇心，永不停歇。</p>
+                </div>
+                <!-- Card 8 -->
+                <div class="hero-card">
+                    <span class="hero-archetype">The Believer</span>
+                    <h3 class="hero-name">微微</h3>
+                    <p class="hero-desc">感受到了公会的凝聚力。意识到求助不是软弱，而是信任。不再担心麻烦别人，勇敢发出信号。</p>
+                </div>
+                <!-- Card 9 -->
+                <div class="hero-card">
+                    <span class="hero-archetype">The Archer</span>
+                    <h3 class="hero-name">梓晴</h3>
+                    <p class="hero-desc">突破“I人”结界，练习“温柔的进攻性”。把“不好意思”变成“精准打击”，用数据而非情绪去推动每一个节点。</p>
+                </div>
+                <!-- Card 10 -->
+                <div class="hero-card">
+                    <span class="hero-archetype">The Strategist</span>
+                    <h3 class="hero-name">梦苑</h3>
+                    <p class="hero-desc">从被动等待到主动出击。问题一出现即刻拦截，用清晰的逻辑和同理心化解沟通难题，韧性十足。</p>
+                </div>
+                <!-- Card 11 -->
+                <div class="hero-card">
+                    <span class="hero-archetype">The Scribe</span>
+                    <h3 class="hero-name">金平</h3>
+                    <p class="hero-desc">通过分享倒逼输入，将零散的经验编织成结构化的魔法书，实现了系统化的输出。</p>
+                </div>
+                <!-- Card 12 -->
+                <div class="hero-card">
+                    <span class="hero-archetype">The Apprentice</span>
+                    <h3 class="hero-name">冯晨</h3>
+                    <p class="hero-desc">在结构化汇报与业务理解的挑战中迅速成长。感谢导师的框架指引，正在构建自己的知识大厦。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PART 3: TOMORROWLAND -->
+        <section class="section-spacer">
+            <div class="prophecy-section">
+                <div class="prophecy-orb"></div>
+                <h2 style="font-size: 3rem; margin-bottom: 10px;">The Prophecy</h2>
+                <p style="color: var(--royal-gold); letter-spacing: 3px;">TOMORROWLAND AWAITS</p>
+
+                <div class="prophecy-points">
+                    <div class="p-point">
+                        <h3 style="color: var(--neon-purple);">AI Symbiosis</h3>
+                        <p style="font-size: 0.9rem; margin-top: 10px;">与AI共生。这不再是选择，而是生存法则。掌握它，让它成为你的贾维斯。</p>
+                    </div>
+                    <div class="p-point">
+                        <h3 style="color: #fff;">Open Heart</h3>
+                        <p style="font-size: 0.9rem; margin-top: 10px;">拒绝内耗。痛苦需要被表达，委屈需要被听见。我们是一个战壕里的战友。</p>
+                    </div>
+                    <div class="p-point">
+                        <h3 style="color: var(--royal-gold);">Visibility</h3>
+                        <p style="font-size: 0.9rem; margin-top: 10px;">被看见。在严峻的环境下，不仅要埋头赶路，更要点亮火把，让价值闪耀。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer style="text-align: center; padding: 50px 0; color: #666; font-size: 0.8rem;">
+            <p>DESIGNED FOR THE DREAMERS &amp; DOERS.</p>
+            <p>© 2024 TEAM ANNUAL REPORT</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // --- 1. 魔法光标逻辑 ---
+        const cursor = document.getElementById('cursor');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // 增加交互感：鼠标悬停在卡片上时，光标变大
+        const cards = document.querySelectorAll('.mirror-card, .hero-card, .p-point');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => document.body.classList.add('hover-active'));
+            card.addEventListener('mouseleave', () => document.body.classList.remove('hover-active'));
+        });
+
+        // --- 2. 动态星空与烟花 Canvas ---
+        const canvas = document.getElementById('magic-bg');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 2;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                this.alpha = Math.random();
+                this.color = Math.random() > 0.9 ? '#d4af37' : '#ffffff'; // 10% 金色粒子
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > width || this.y < 0 || this.y > height) this.reset();
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for(let i=0; i<150; i++) particles.push(new Particle());
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            // 绘制微弱的连接线
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.02)';
+            ctx.lineWidth = 0.5;
+            
+            particles.forEach((p, index) => {
+                p.update();
+                p.draw();
+                // 简单的星座连线效果
+                for(let j = index + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dx = p.x - p2.x;
+                    const dy = p.y - p2.y;
+                    const dist = Math.sqrt(dx*dx + dy*dy);
+                    if(dist < 100) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // --- 3. 滚动显现效果 (Scroll Reveal) ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // 给所有卡片添加初始状态
+        document.querySelectorAll('.hero-card, .mirror-card').forEach((el, index) => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = `all 0.6s ease-out ${index * 0.1}s`; // 阶梯式延迟
+            observer.observe(el);
+        });
+
+    </script>
+
+
+</body></html>
